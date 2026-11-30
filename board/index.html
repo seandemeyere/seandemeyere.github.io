@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sunshine &amp; Storm Board</title>
+<style>
+  :root { --bg:#fbf6ef; --card:#ffffff; --ink:#2b2320; --muted:#7a6d66; --line:#eadfd3;
+          --you:#d9443b; --you-bg:#fdecea; --work:#2f6fd0; --work-bg:#e9f1fd; --wait:#a06d12; --wait-bg:#fdf3df; --done:#3c8a4e; --done-bg:#e8f5ec; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1b1715; --card:#26201d; --ink:#f2ebe5; --muted:#a99c94; --line:#3a312c;
+          --you-bg:#3a1f1c; --work-bg:#1c2a40; --wait-bg:#3a2e17; --done-bg:#1d3324; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  form { background: var(--card); border:1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 30px; }
+  input { width:100%; font-size:17px; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  button { margin-top:12px; width:100%; font-size:17px; padding:12px; border:0; border-radius:10px; background:var(--you); color:#fff; font-weight:600; }
+  .err { color: var(--you); font-size: 14px; min-height: 20px; margin-top: 8px; }
+  section { margin: 22px 0; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; display:flex; gap:8px; align-items:center; }
+  .count { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--line); color: var(--ink); }
+  .row { background: var(--card); border:1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .row .top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .row .what { font-weight: 600; }
+  .row .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .pill { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--cb); color: var(--c); white-space: nowrap; font-weight:600; }
+  .you { --c: var(--you); --cb: var(--you-bg); } .work { --c: var(--work); --cb: var(--work-bg); }
+  .wait { --c: var(--wait); --cb: var(--wait-bg); } .done { --c: var(--done); --cb: var(--done-bg); }
+  .empty { color: var(--muted); font-size: 14px; padding: 4px 2px; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap: 10px; }
+  .link { background:none; border:0; color:var(--muted); width:auto; margin:0; padding:4px; font-size:13px; text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><h1>Sunshine &amp; Storm Board</h1><button class="link" id="lock" hidden>Lock</button></div>
+  <div class="sub" id="sub">Private task board. Enter the password to view.</div>
+  <form id="f"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus><button type="submit">Open board</button><div class="err" id="err"></div></form>
+  <div id="board" hidden></div>
+</main>
+<script>
+const SECTIONS = [["you","Needs you"],["work","In progress"],["wait","Waiting for a board run"],["done","Done"]];
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const nice = s => String(s || "").toLowerCase().replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let pass = null, timer = null;
+function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+async function decrypt(env, pw) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:b64(env.salt), iterations:env.iter, hash:"SHA-256"}, base, 512));
+  const iv = b64(env.iv), ct = b64(env.ct), mac = b64(env.mac);
+  const hk = await crypto.subtle.importKey("raw", bits.slice(32), {name:"HMAC", hash:"SHA-256"}, false, ["verify"]);
+  const data = new Uint8Array(iv.length + ct.length); data.set(iv); data.set(ct, iv.length);
+  if (!await crypto.subtle.verify("HMAC", hk, mac, data)) throw new Error("bad password");
+  const ak = await crypto.subtle.importKey("raw", bits.slice(0, 32), {name:"AES-CBC"}, false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC", iv}, ak, ct)));
+}
+function render(d) {
+  $("sub").textContent = "Updated " + d.updated + " (refreshes every minute)";
+  let h = "";
+  for (const [k, title] of SECTIONS) {
+    const rows = d.tasks.filter(t => t.section === k);
+    h += `<section><h2>${title} <span class="count">${rows.length}</span></h2>`;
+    if (!rows.length) h += `<div class="empty">Nothing here.</div>`;
+    for (const t of rows) h += `<div class="row ${k}"><div class="top"><span class="what">${esc(t.what)}</span><span class="pill">${esc(t.owner)}</span></div>
+      <div class="meta">${esc(t.game)} · ${esc(nice(t.status))} · ${esc(t.when)}${t.next ? " · " + esc(t.next) : ""}</div></div>`;
+    h += `</section>`;
+  }
+  $("board").innerHTML = h;
+}
+async function refresh(first) {
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error("No board published yet.");
+    const d = await decrypt(await r.json(), pass);
+    render(d); $("f").hidden = true; $("board").hidden = false; $("lock").hidden = false; $("err").textContent = "";
+    store("ssb_pw", pass);
+  } catch (e) {
+    if (first) { $("err").textContent = e.message === "bad password" ? "That password didn't work." : e.message; store("ssb_pw", null); pass = null; }
+  }
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); pass = $("pw").value; refresh(true); clearInterval(timer); timer = setInterval(refresh, 60000); });
+$("lock").addEventListener("click", () => { store("ssb_pw", null); location.reload(); });
+const saved = load("ssb_pw"); if (saved) { pass = saved; refresh(true); timer = setInterval(refresh, 60000); }
+</script>
+</body>
+</html>
