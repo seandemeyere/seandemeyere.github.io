@@ -52,7 +52,7 @@
   <div id="view" hidden></div>
 </main>
 <script>
-const SECTIONS = [["you","Needs you"],["work","In progress"],["wait","Waiting for a board run"],["done","Done"]];
+const SECTIONS = [["you","Needs you"],["work","In progress"],["wait","Waiting (next board run or the task before)"],["done","Done"]];
 const $ = id => document.getElementById(id);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const nice = s => String(s || "").toLowerCase().replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
@@ -88,7 +88,7 @@ function render(d) {
 function acts(t, k) {
   let a = "";
   if (k === "you") for (const r of [].concat(t.reviews || []).filter(Boolean)) a += `<button class="rev" data-key="${esc(r.key)}" data-type="${esc(r.type)}">${r.type === "pdf" ? "Open the PDF" : "See the preview"}</button>`;
-  if (t.chat) a += `<a class="chat" href="${esc(t.chat)}" target="_blank" rel="noopener">Open the chat</a>`;
+  if (t.chat && /^https:\/\/claude\.ai\/[^\s"<>]+$/.test(t.chat)) a +=`<a class="chat" href="${esc(t.chat)}" target="_blank" rel="noopener">Open the chat</a>`;
   return a ? `<div class="acts">${a}</div>` : "";
 }
 async function openReview(key, type) {
