@@ -75,7 +75,7 @@ function render(d) {
   $("sub").textContent = "Updated " + d.updated + " (refreshes every minute)";
   let h = "";
   for (const [k, title] of SECTIONS) {
-    const rows = d.tasks.filter(t => t.section === k);
+    const rows = [].concat(d.tasks || []).filter(t => t && t.section === k);
     h += `<section><h2>${title} <span class="count">${rows.length}</span></h2>`;
     if (!rows.length) h += `<div class="empty">Nothing here.</div>`;
     for (const t of rows) h += `<div class="row ${k}"><div class="top"><span class="what">${esc(t.what)}</span><span class="pill">${esc(t.owner)}</span></div>
@@ -87,7 +87,7 @@ function render(d) {
 // Links on a task: its review files (opened here, decrypted) and the chat it's waiting in.
 function acts(t, k) {
   let a = "";
-  if (k === "you") for (const r of (t.reviews || [])) a += `<button class="rev" data-key="${esc(r.key)}" data-type="${esc(r.type)}">${r.type === "pdf" ? "Open the PDF" : "See the preview"}</button>`;
+  if (k === "you") for (const r of [].concat(t.reviews || []).filter(Boolean)) a += `<button class="rev" data-key="${esc(r.key)}" data-type="${esc(r.type)}">${r.type === "pdf" ? "Open the PDF" : "See the preview"}</button>`;
   if (t.chat) a += `<a class="chat" href="${esc(t.chat)}" target="_blank" rel="noopener">Open the chat</a>`;
   return a ? `<div class="acts">${a}</div>` : "";
 }
