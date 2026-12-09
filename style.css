@@ -40,7 +40,7 @@ a { color: var(--storm); }
 .game-card .banner { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-body { padding: 18px 22px 22px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.card-head h3 { margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--storm); }
+.card-head h3 { margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--storm); line-height: 1.25; }
 .tagline { margin: 2px 0 10px; color: var(--soft); font-weight: 500; }
 .card-body p { margin: 0 0 12px; }
 .status {
