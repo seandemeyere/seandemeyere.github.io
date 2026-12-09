@@ -48,6 +48,12 @@ a { color: var(--storm); }
 }
 .status.soon { background: var(--sun); color: var(--ink); }
 .status.dev { background: var(--storm); color: #fff; }
+.status.live { background: #2e7d4f; color: #fff; }
+.store-link {
+  display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--storm);
+  color: #fff !important; font-weight: 600; text-decoration: none;
+}
+.store-link:hover { filter: brightness(1.1); }
 .tag {
   display: inline-block; font-size: .8rem; background: #f1efe8; color: var(--ink);
   border-radius: 999px; padding: 2px 10px; margin: 0 6px 6px 0;
