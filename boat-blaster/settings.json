@@ -1,0 +1,69 @@
+{
+  "enabled": true,
+  "targets": [
+    {
+      "version": "1.0.0",
+      "build": "1.6",
+      "values": {
+        "show_test_panel": true,
+        "restart_prompt": false
+      }
+    }
+  ],
+  "boats": {
+    "1": {
+      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_gold_107x277.png",
+      "sha256": "451632c89674a54e664e5a9a50eae1cbc1c3ae3193bf97a0c99c53c0397be3f5"
+    },
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {}
+  },
+  "values": {
+    "cross_promo": true,
+    "promo_mode": "carousel",
+    "promo_games": [],
+    "store_log_taps": true,
+    "interstitial_every_runs": 3,
+    "interstitial_from_runs": 3,
+    "interstitial_after_minutes": 0,
+    "robber_coins": 4,
+    "robber_coins_per_level": 0.5,
+    "boss_coins": 120,
+    "boss_gems": 10,
+    "level_clear_coins": 10,
+    "level_clear_coins_per_level": 2,
+    "level_up_gems": 5,
+    "video_coins_coins": 300,
+    "video_coins_coins_per_best_level": 15,
+    "video_gems_gems": 5,
+    "video_coins_per_day": 5,
+    "video_gems_per_day": 3,
+    "video_boost_per_day": 3,
+    "video_upgrade_per_day": 1,
+    "daily_1_coins": 100,
+    "daily_2_coins": 150,
+    "daily_3_gems": 5,
+    "daily_4_coins": 250,
+    "daily_5_gems": 10,
+    "daily_6_coins": 400,
+    "daily_7_coins": 600,
+    "daily_7_gems": 25,
+    "goals_all_gems": 10,
+    "upgrade_gun_cost": 90,
+    "upgrade_rate_cost": 105,
+    "upgrade_armor_cost": 375,
+    "upgrade_tank_cost": 75,
+    "upgrade_missile_cost": 225,
+    "upgrade_nos_cost": 120,
+    "upgrade_shield_cost": 135,
+    "upgrade_magnet_cost": 75,
+    "world_sunset_price_coins": 2500,
+    "world_night_price_coins": 6000,
+    "world_sunset_price_gems": 650,
+    "world_night_price_gems": 1250,
+    "paint_blue_price_gems": 100,
+    "paint_white_price_gems": 140
+  }
+}

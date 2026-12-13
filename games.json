@@ -12,23 +12,24 @@
         "en": "Shoot and merge sweet drinks and treats for big high scores.",
         "fr": "Lancez et fusionnez boissons et douceurs pour de gros scores.",
         "es": "Lanza y fusiona bebidas y dulces para lograr grandes puntuaciones.",
-        "pt": "Lance e combine bebidas e doces para marcar grandes pontuações.",
-        "de": "Schieße und verschmelze süße Drinks und Leckereien für hohe Punktzahlen.",
+        "pt": "Lance e combine bebidas e doces para marcar grandes pontua\u00e7\u00f5es.",
+        "de": "Schie\u00dfe und verschmelze s\u00fc\u00dfe Drinks und Leckereien f\u00fcr hohe Punktzahlen.",
         "it": "Lancia e unisci bevande e dolci per punteggi altissimi.",
         "nl": "Schiet en combineer zoete drankjes en lekkernijen voor hoge scores.",
-        "sv": "Skjut och slå ihop söta drinkar och godsaker för höga poäng.",
-        "da": "Skyd og flet søde drikke og lækkerier for høje point.",
-        "nb": "Skyt og slå sammen søte drikker og godsaker for høye poeng.",
+        "sv": "Skjut och sl\u00e5 ihop s\u00f6ta drinkar och godsaker f\u00f6r h\u00f6ga po\u00e4ng.",
+        "da": "Skyd og flet s\u00f8de drikke og l\u00e6kkerier for h\u00f8je point.",
+        "nb": "Skyt og sl\u00e5 sammen s\u00f8te drikker og godsaker for h\u00f8ye poeng.",
         "id": "Tembak dan gabungkan minuman dan camilan manis untuk skor tinggi.",
-        "pl": "Strzelaj i łącz słodkie napoje i przysmaki, by bić rekordy.",
-        "tr": "Fırlat ve birleştir: tatlı içecekler ve ikramlarla yüksek skor yap.",
-        "cs": "Střílej a spojuj sladké nápoje a dobroty pro vysoké skóre.",
-        "ro": "Lansează și combină băuturi și dulciuri pentru scoruri mari."
+        "pl": "Strzelaj i \u0142\u0105cz s\u0142odkie napoje i przysmaki, by bi\u0107 rekordy.",
+        "tr": "F\u0131rlat ve birle\u015ftir: tatl\u0131 i\u00e7ecekler ve ikramlarla y\u00fcksek skor yap.",
+        "cs": "St\u0159\u00edlej a spojuj sladk\u00e9 n\u00e1poje a dobroty pro vysok\u00e9 sk\u00f3re.",
+        "ro": "Lanseaz\u0103 \u0219i combin\u0103 b\u0103uturi \u0219i dulciuri pentru scoruri mari."
       },
+      "icon": "https://sunshineandstorm.com/img/sweet-slide-icon.png",
       "image": "https://sunshineandstorm.com/img/sweet-slide.jpg",
       "ios": {
-        "status": "coming_soon",
-        "url": ""
+        "status": "live",
+        "url": "https://apps.apple.com/ca/app/sweet-slide-shoot-and-merge/id6839461808"
       },
       "android": {
         "status": "coming_soon",
@@ -42,25 +43,26 @@
       "enabled": true,
       "tagline": {
         "en": "Sort Christmas treats and open an advent door every day.",
-        "fr": "Triez des friandises de Noël et ouvrez une porte du calendrier de l'Avent chaque jour.",
-        "es": "Ordena dulces navideños y abre una puerta del calendario de Adviento cada día.",
-        "pt": "Organize doces de Natal e abra uma porta do calendário do Advento todos os dias.",
-        "de": "Sortiere Weihnachtsleckereien und öffne jeden Tag ein Adventstürchen.",
+        "fr": "Triez des friandises de No\u00ebl et ouvrez une porte du calendrier de l'Avent chaque jour.",
+        "es": "Ordena dulces navide\u00f1os y abre una puerta del calendario de Adviento cada d\u00eda.",
+        "pt": "Organize doces de Natal e abra uma porta do calend\u00e1rio do Advento todos os dias.",
+        "de": "Sortiere Weihnachtsleckereien und \u00f6ffne jeden Tag ein Adventst\u00fcrchen.",
         "it": "Ordina dolcetti natalizi e apri ogni giorno una porta del calendario dell'Avvento.",
         "nl": "Sorteer kerstlekkernijen en open elke dag een deurtje van de adventskalender.",
-        "sv": "Sortera julgodis och öppna en lucka i adventskalendern varje dag.",
-        "da": "Sortér julelækkerier og åbn en låge i julekalenderen hver dag.",
-        "nb": "Sorter julegodter og åpne en luke i julekalenderen hver dag.",
+        "sv": "Sortera julgodis och \u00f6ppna en lucka i adventskalendern varje dag.",
+        "da": "Sort\u00e9r julel\u00e6kkerier og \u00e5bn en l\u00e5ge i julekalenderen hver dag.",
+        "nb": "Sorter julegodter og \u00e5pne en luke i julekalenderen hver dag.",
         "id": "Urutkan camilan Natal dan buka satu pintu kalender Advent setiap hari.",
-        "pl": "Sortuj świąteczne smakołyki i codziennie otwieraj okienko kalendarza adwentowego.",
-        "tr": "Noel ikramlarını sırala ve her gün bir advent takvimi kapısı aç.",
-        "cs": "Třiď vánoční dobroty a každý den otevři okénko adventního kalendáře.",
-        "ro": "Sortează dulciuri de Crăciun și deschide în fiecare zi o ușiță din calendarul de Advent."
+        "pl": "Sortuj \u015bwi\u0105teczne smako\u0142yki i codziennie otwieraj okienko kalendarza adwentowego.",
+        "tr": "Noel ikramlar\u0131n\u0131 s\u0131rala ve her g\u00fcn bir advent takvimi kap\u0131s\u0131 a\u00e7.",
+        "cs": "T\u0159i\u010f v\u00e1no\u010dn\u00ed dobroty a ka\u017ed\u00fd den otev\u0159i ok\u00e9nko adventn\u00edho kalend\u00e1\u0159e.",
+        "ro": "Sorteaz\u0103 dulciuri de Cr\u0103ciun \u0219i deschide \u00een fiecare zi o u\u0219i\u021b\u0103 din calendarul de Advent."
       },
+      "icon": "https://sunshineandstorm.com/img/jolly-jars-icon.png",
       "image": "https://sunshineandstorm.com/img/jolly-jars.jpg",
       "ios": {
-        "status": "coming_soon",
-        "url": "https://apps.apple.com/app/id6839219746"
+        "status": "live",
+        "url": "https://apps.apple.com/ca/app/jolly-jars-christmas-sort/id6839219746"
       },
       "android": {
         "status": "coming_soon",
@@ -75,7 +77,7 @@
       "tagline": {
         "en": "Tiptoe through tricky mazes and grab every diamond.",
         "fr": "Faufilez-vous dans des labyrinthes et raflez tous les diamants.",
-        "es": "Muévete a hurtadillas por laberintos y atrapa todos los diamantes.",
+        "es": "Mu\u00e9vete a hurtadillas por laberintos y atrapa todos los diamantes.",
         "pt": "Esgueire-se por labirintos e pegue todos os diamantes.",
         "de": "Schleiche durch knifflige Labyrinthe und schnapp dir jeden Diamanten.",
         "it": "Muoviti furtivo nei labirinti e prendi tutti i diamanti.",
@@ -84,10 +86,10 @@
         "da": "Snig dig gennem snedige labyrinter og snup hver diamant.",
         "nb": "Snik deg gjennom lure labyrinter og ta hver diamant.",
         "id": "Menyelinap melewati labirin rumit dan ambil setiap berlian.",
-        "pl": "Skradaj się przez podchwytliwe labirynty i zgarnij każdy diament.",
-        "tr": "Zorlu labirentlerde sessizce ilerle ve tüm elmasları kap.",
-        "cs": "Proplíž se záludnými bludišti a seber každý diamant.",
-        "ro": "Strecoară-te prin labirinturi dificile și ia fiecare diamant."
+        "pl": "Skradaj si\u0119 przez podchwytliwe labirynty i zgarnij ka\u017cdy diament.",
+        "tr": "Zorlu labirentlerde sessizce ilerle ve t\u00fcm elmaslar\u0131 kap.",
+        "cs": "Propl\u00ed\u017e se z\u00e1ludn\u00fdmi bludi\u0161ti a seber ka\u017ed\u00fd diamant.",
+        "ro": "Strecoar\u0103-te prin labirinturi dificile \u0219i ia fiecare diamant."
       },
       "image": "https://sunshineandstorm.com/img/maze-thief.jpg",
       "ios": {
