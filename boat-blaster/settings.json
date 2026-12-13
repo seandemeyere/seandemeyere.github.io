@@ -11,19 +11,45 @@
     }
   ],
   "boats": {
-    "1": {
-      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_gold_107x277.png",
-      "sha256": "451632c89674a54e664e5a9a50eae1cbc1c3ae3193bf97a0c99c53c0397be3f5"
+    "1": {},
+    "2": {
+      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_wood_103x277.png",
+      "sha256": "f6fd98fd1ab5b279eed4f4f8b7a47a5e5f9b76f5303937bff9477886e4c7107a"
     },
-    "2": {},
-    "3": {},
-    "4": {},
-    "5": {}
+    "3": {
+      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_flower_102x277.png",
+      "sha256": "9ba5e43c30be6d839e4bda97855902e389ccaff5b2416542800deeefd0b7d5df"
+    },
+    "4": {
+      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_camo_102x277.png",
+      "sha256": "8086a9f64ffe214f85a7470ec76e0ba125ee441b07722511d15d55e81aadd2aa"
+    },
+    "5": {
+      "url": "https://sunshineandstorm.com/boat-blaster/boats/hull_gold_103x277.png",
+      "sha256": "be99e597f9f69d51182b183fb146a1d3a11e62c17f4db457328a82279bf1ab0b"
+    }
   },
   "values": {
     "cross_promo": true,
     "promo_mode": "carousel",
-    "promo_games": [],
+    "promo_games": [
+      {
+        "id": "sweet-slide",
+        "icon": "https://sunshineandstorm.com/img/sweet-slide-icon.png",
+        "ios": {
+          "status": "live",
+          "url": "https://apps.apple.com/ca/app/sweet-slide-shoot-and-merge/id6839461808"
+        }
+      },
+      {
+        "id": "jolly-jars",
+        "icon": "https://sunshineandstorm.com/img/jolly-jars-icon.png",
+        "ios": {
+          "status": "live",
+          "url": "https://apps.apple.com/ca/app/jolly-jars-christmas-sort/id6839219746"
+        }
+      }
+    ],
     "store_log_taps": true,
     "interstitial_every_runs": 3,
     "interstitial_from_runs": 3,
