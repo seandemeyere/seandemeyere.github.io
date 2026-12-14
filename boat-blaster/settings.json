@@ -8,6 +8,14 @@
         "show_test_panel": true,
         "restart_prompt": false
       }
+    },
+    {
+      "version": "1.0.0",
+      "build": "1.7",
+      "values": {
+        "show_test_panel": true,
+        "restart_prompt": false
+      }
     }
   ],
   "boats": {
