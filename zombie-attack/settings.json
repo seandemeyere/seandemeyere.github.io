@@ -1,0 +1,9 @@
+{
+  "_about": "Zombie Attack: Shotgun Revenge online settings. The game checks this file at launch and every 12 hours. interstitial_every: a full-screen ad on leaving every Nth game over without continuing (0 = off, 0-100). interstitial_min_seconds: minimum seconds between two full-screen ads (60-3600). Set enabled to false to use the game's built-in values (3 and 180). targets: add {\"version\": \"1.0\", \"build\": \"<TestFlight build number>\", \"values\": {\"show_test_panel\": true}} to open the TEST panel in that TestFlight build only.",
+  "enabled": true,
+  "targets": [],
+  "values": {
+    "interstitial_every": 3,
+    "interstitial_min_seconds": 180
+  }
+}
